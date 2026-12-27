@@ -7,8 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential pkg-config libssl-dev libffi-dev zlib1g-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-ADD --checksum=sha256:54d8ad3a649752eebefb30d4e9bc6febc9f158fc6f472ff51a38e6a777c3a610 --chmod=755 \
-    https://github.com/jdx/mise/releases/download/v2026.12.1/mise-v2026.12.1-linux-x64 /usr/local/libexec/mise
+ADD --checksum=sha256:a893a2fe6f59886986587b6aaa982cd0d7f978eba68b30a5e0959ad564183438 --chmod=755 \
+    https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-linux-x64 /usr/local/libexec/mise
 COPY --chmod=755 mise-launcher.sh /usr/local/bin/mise
 
 ENV LANG=C.UTF-8 \
