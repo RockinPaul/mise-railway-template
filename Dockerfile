@@ -7,8 +7,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential pkg-config libssl-dev libffi-dev zlib1g-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-ADD --checksum=sha256:36e459756b4bbd30597f8218d87accd675a1ce41fc3494d9e7bb751966cf0d03 --chmod=755 \
-    https://github.com/jdx/mise/releases/download/v2026.12.9/mise-v2026.12.9-linux-x64 /usr/local/libexec/mise
+# Not named "mise" on purpose: since 2026.12.10 a binary of that name ignores the shim name the
+# launcher passes in argv[0], and every shim would run mise itself (docs/ARTIFACTS.md).
+ADD --checksum=sha256:8136a942406dbe008a5766ee59b796b043ea309aa2836b21b6c0c31eb3fd1144 --chmod=755 \
+    https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64 /usr/local/libexec/workspace-mise
 COPY --chmod=755 mise-launcher.sh /usr/local/bin/mise
 
 ENV LANG=C.UTF-8 \
