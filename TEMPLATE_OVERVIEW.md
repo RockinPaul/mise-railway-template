@@ -72,7 +72,7 @@ Start or reattach a named [tmux](https://github.com/tmux/tmux/wiki) session with
 
 Paranoid mode requires approval for project mise configuration, and renewed approval after changes. When a downloaded repository contains `mise.toml`, inspect it before running [mise trust](https://mise.jdx.dev/cli/trust.html) in that project. Do not blanket-trust `/root` or the whole projects tree; trust is permission to execute configuration, not a sandbox.
 
-The pinned mise release auto-approves trust when it inherits `CI=true`, so the launcher refuses mise commands in that environment. To run a CI-dependent program **after reviewing and trusting its project**, use `env -u CI mise exec -- env CI=true YOUR_COMMAND`.
+With paranoid mode off, the pinned mise release auto-approves trust when it inherits `CI=true`, so the launcher refuses mise commands in that environment. To run a CI-dependent program **after reviewing and trusting its project**, use `env -u CI mise exec -- env CI=true YOUR_COMMAND`.
 
 ### 7. Back up and recover your workspace
 
@@ -94,7 +94,7 @@ If a shell profile breaks, start a clean shell from your computer with `railway 
 
 Starter versions are pinned in the image; they are the template's bundled versions, not necessarily the newest upstream releases.
 
-- [Debian 13 slim](https://www.debian.org/) (Linux/amd64) with [mise 2026.12.9](https://mise.jdx.dev/), [Node.js 24.21.0](https://nodejs.org/) and npm, [Python 3.13.15](https://www.python.org/) from [python-build-standalone](https://github.com/astral-sh/python-build-standalone), and [uv 0.12.11](https://docs.astral.sh/uv/).
+- [Debian 13 slim](https://www.debian.org/) (Linux/amd64) with [mise 2026.12.20](https://mise.jdx.dev/), [Node.js 24.21.0](https://nodejs.org/) and npm, [Python 3.13.15](https://www.python.org/) from [python-build-standalone](https://github.com/astral-sh/python-build-standalone), and [uv 0.12.11](https://docs.astral.sh/uv/).
 - [Git](https://git-scm.com/) and the OpenSSH client (no SSH server), [curl](https://curl.se/), [jq](https://jqlang.org/), [ripgrep](https://github.com/BurntSushi/ripgrep), [tmux](https://github.com/tmux/tmux/wiki), and [Tini](https://github.com/krallin/tini) as the init process.
 - Debian's shell, core, process and archive utilities, plus build-essential, pkg-config and the OpenSSL, libffi and zlib headers for native extensions.
 

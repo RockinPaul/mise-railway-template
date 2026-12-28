@@ -6,7 +6,7 @@ A private Debian Linux workspace with persistent projects, shell settings, and d
 
 ## Included
 
-- Debian 13 slim (Linux/amd64), mise 2026.12.9, Node 24.21.0, Python 3.13.15, and uv 0.12.11.
+- Debian 13 slim (Linux/amd64), mise 2026.12.20, Node 24.21.0, Python 3.13.15, and uv 0.12.11.
 - Bash, Git, SSH client, curl, jq, ripgrep, tmux, archive utilities, and common C/C++ build dependencies.
 - One persistent `/root` volume, initially 5000 MB, with daily backups.
 - One always-on service, with starting limits of 2 vCPU and 2 GiB memory. These are caps, not reserved resources or a monthly price guarantee.
@@ -62,7 +62,7 @@ mise exec -- node --version
 
 Review downloaded `mise.toml` files before running `mise trust`. Paranoid mode requires approval for project configurations and reapproval after changes, including in CI. It does not sandbox a configuration after you approve it. Global configuration remains trusted owner-controlled state. Do not blanket-trust `/root` or the entire projects directory.
 
-The pinned mise release auto-approves trust when it inherits `CI=true`, even in paranoid mode. A small image-managed launcher therefore refuses mise/shim commands in that environment. Run `env -u CI mise ...` to configure tools explicitly; for a program that needs CI behavior, use `env -u CI mise exec -- env CI=true COMMAND` after reviewing and trusting its project. This guard does not silently change the environment of your programs. The raw upstream binary at `/usr/local/libexec/mise` is available for deliberate owner-controlled recovery; invoking it directly bypasses the guard.
+With paranoid mode turned off, the pinned mise release auto-approves trust when it inherits `CI=true`. A small image-managed launcher therefore refuses mise/shim commands in that environment. Run `env -u CI mise ...` to configure tools explicitly; for a program that needs CI behavior, use `env -u CI mise exec -- env CI=true COMMAND` after reviewing and trusting its project. This guard does not silently change the environment of your programs. The raw upstream binary at `/usr/local/libexec/mise` is available for deliberate owner-controlled recovery; invoking it directly bypasses the guard.
 
 Interactive Bash activates mise. Noninteractive commands use mise shims from `PATH`; `mise exec -- COMMAND` is the explicit option when a project also configures environment variables. Automatic installation on command lookup and `mise exec` is disabled.
 
