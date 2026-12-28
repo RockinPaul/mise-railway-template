@@ -7,10 +7,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential pkg-config libssl-dev libffi-dev zlib1g-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Not named "mise" on purpose: since 2026.12.10 a binary of that name ignores the shim name the
-# launcher passes in argv[0], and every shim would run mise itself (docs/ARTIFACTS.md).
 ADD --checksum=sha256:8136a942406dbe008a5766ee59b796b043ea309aa2836b21b6c0c31eb3fd1144 --chmod=755 \
-    https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64 /usr/local/libexec/workspace-mise
+    https://github.com/jdx/mise/releases/download/v2026.12.20/mise-v2026.12.20-linux-x64 /usr/local/libexec/mise
+# The launcher runs mise through this link: since 2026.12.10 mise ignores the shim name in argv[0]
+# when it is executed under a name of its own. The file keeps that name, which mise needs to
+# recognise itself when it re-runs its own path (docs/ARTIFACTS.md).
+RUN ln -s mise /usr/local/libexec/workspace-mise
 COPY --chmod=755 mise-launcher.sh /usr/local/bin/mise
 
 ENV LANG=C.UTF-8 \

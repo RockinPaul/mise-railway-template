@@ -72,7 +72,7 @@ Start or reattach a named [tmux](https://github.com/tmux/tmux/wiki) session with
 
 Paranoid mode requires approval for project mise configuration, and renewed approval after changes. When a downloaded repository contains `mise.toml`, inspect it before running [mise trust](https://mise.jdx.dev/cli/trust.html) in that project. Do not blanket-trust `/root` or the whole projects tree; trust is permission to execute configuration, not a sandbox.
 
-The pinned mise release auto-approves trust when it inherits `CI=true`, so the launcher refuses mise commands in that environment. To run a CI-dependent program **after reviewing and trusting its project**, use `env -u CI mise exec -- env CI=true YOUR_COMMAND`.
+With paranoid mode off, the pinned mise release auto-approves trust when it inherits `CI=true`, so the launcher refuses mise commands in that environment. To run a CI-dependent program **after reviewing and trusting its project**, use `env -u CI mise exec -- env CI=true YOUR_COMMAND`.
 
 ### 7. Back up and recover your workspace
 

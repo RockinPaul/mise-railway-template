@@ -9,6 +9,6 @@ case "${CI:-false}" in
 esac
 
 # Keep activation and regenerated shims on this guard; retain shim argv[0]. mise 2026.12.10 and
-# later keep that argv[0] only while the executed file is not itself named mise.
+# later keep that argv[0] only when executed under another name, hence the workspace-mise link.
 export __MISE_BIN=/usr/local/bin/mise
 exec -a "$0" /usr/local/libexec/workspace-mise "$@"
